@@ -59,6 +59,7 @@ words: string[] = ['Im', 'typed', 'one', 'after', 'another'];
   [writeSpeed]="writeSpeed in Ms"
   [deleteDelay]="deleteDelay in Ms"
   [writeDelay]="writeDelay in Ms"
+  [startDelay]="startDelay in Ms"
   [textCursorColor]="textCursorColor"
   styleClass=" your-custom-class"
 ></om-typewriter>
@@ -71,6 +72,7 @@ Starts the typewriter effect.
 - `writeSpeed` (optional): The speed of typing each character in milliseconds. Default is 40.
 - `deleteDelay` (optional): The delay before starting to delete the typed word in milliseconds. Default is 3500.
 - `writeDelay` (optional): The delay before starting to type the next word after deleting the current word in milliseconds. Default is 50.
+- `startDelay` (optional): The delay before starting to type the first word in milliseconds. Default is 0.
 - `textCursorColor` (optional): The color of the blinking text cursor. Default is #8a8a8a.
 - `styleClass` (optional): Add a class to the `<p>` Tag.
 

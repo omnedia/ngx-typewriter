@@ -1,6 +1,6 @@
 import {ChangeDetectionStrategy, Component, Input, OnInit, signal} from "@angular/core";
 import {CommonModule} from "@angular/common";
-import {concat, concatMap, delay, from, ignoreElements, interval, map, Observable, of, repeat, take} from "rxjs";
+import {concat, concatMap, delay, from, ignoreElements, interval, map, Observable, of, repeat, skip, take} from "rxjs";
 
 @Component({
   selector: "om-typewriter",
@@ -25,6 +25,9 @@ export class NgxTypewriterComponent implements OnInit {
 
   @Input("writeDelay")
   writeDelay: number = 50;
+
+  @Input("startDelay")
+  startDelay: number = 0;
 
   @Input("styleClass")
   styleClass?: string;
@@ -60,8 +63,12 @@ export class NgxTypewriterComponent implements OnInit {
       return from(words).pipe(concatMap((word) => this.typeEffect(word)));
     }
 
-    return from(words).pipe(
-      concatMap((word) => this.typeEffect(word)),
+    return concat(
+      of(null).pipe(delay(this.startDelay)),
+      from(words)
+    ).pipe(
+      skip(1),
+      concatMap((word) => this.typeEffect(word!)),
       repeat()
     );
   }
