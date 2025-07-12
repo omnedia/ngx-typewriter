@@ -60,7 +60,13 @@ export class NgxTypewriterComponent implements OnInit {
 
   private startTypewriter(words: string[]): Observable<string> {
     if (this.disableLoop) {
-      return from(words).pipe(concatMap((word) => this.typeEffect(word)));
+      return concat(
+        of(null).pipe(delay(this.startDelay)),
+        from(words)
+      ).pipe(
+        skip(1),
+        concatMap((word) => this.typeEffect(word!))
+      );
     }
 
     return concat(
